@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#e2e8f0"/>
+  <text x="600" y="340" font-family="Arial, sans-serif" font-size="24" fill="#64748b" text-anchor="middle">Mysuru</text>
+  <text x="600" y="370" font-family="Arial, sans-serif" font-size="16" fill="#94a3b8" text-anchor="middle">City photo placeholder</text>
+  <text x="600" y="395" font-family="Arial, sans-serif" font-size="14" fill="#94a3b8" text-anchor="middle">Add mysuru.jpg here</text>
+</svg>

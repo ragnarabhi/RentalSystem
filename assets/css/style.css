@@ -1,0 +1,901 @@
+/* Rently — main stylesheet, loaded on every page.
+   Colours live in CSS variables so light and dark themes only swap those values. */
+:root {
+  --primary: #0F766E;
+  --primary-dark: #0F3D3E;
+  --primary-light: rgba(15, 118, 110, 0.15);
+  --accent: #F59E0B;
+  --accent-dark: #B45309;
+  --bg: #F8FAF9;
+  --bg-alt: #F1F5F3;
+  --text: #1F2937;
+  --text-muted: #6B7280;
+  --text-inverse: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --border: #E5E7EB;
+  --radius: 12px;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  --link-hover: #0B5F59;
+  --footer-bg: #0F3D3E;
+
+  /* Map our light palette onto Bootstrap's own variables */
+  --bs-body-bg: #F8FAF9;
+  --bs-body-bg-rgb: 248, 250, 249;
+  --bs-body-color: #1F2937;
+  --bs-body-color-rgb: 31, 41, 55;
+  --bs-emphasis-color: #111827;
+  --bs-emphasis-color-rgb: 17, 24, 39;
+  --bs-secondary-color: #6B7280;
+  --bs-secondary-color-rgb: 107, 114, 128;
+  --bs-tertiary-bg: #F1F5F3;
+  --bs-border-color: #E5E7EB;
+  --bs-primary: #0F766E;
+  --bs-primary-rgb: 15, 118, 110;
+  --bs-link-color: #0F766E;
+  --bs-link-hover-color: #0B5F59;
+}
+
+[data-theme="dark"],
+.dark-theme {
+  --primary: #0EA5A5;
+  --primary-dark: #0F3D3D;
+  --primary-light: rgba(14, 165, 165, 0.15);
+  --accent: #FBBF24;
+  --accent-dark: #B45309;
+  --bg: #0F172A;
+  --bg-alt: #1E293B;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-inverse: #FFFFFF;
+  --card-bg: #1E293B;
+  --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+  --border: #334155;
+  --link-hover: #5EEAD4;
+  --footer-bg: #0B1120;
+  color-scheme: dark;
+
+  /* Same mapping with dark values */
+  --bs-body-bg: #0F172A;
+  --bs-body-bg-rgb: 15, 23, 42;
+  --bs-body-color: #F8FAFC;
+  --bs-body-color-rgb: 248, 250, 252;
+  --bs-emphasis-color: #FFFFFF;
+  --bs-emphasis-color-rgb: 255, 255, 255;
+  --bs-secondary-color: #CBD5E1;
+  --bs-secondary-color-rgb: 203, 213, 225;
+  --bs-secondary-bg: #1E293B;
+  --bs-secondary-bg-rgb: 30, 41, 59;
+  --bs-tertiary-bg: #1E293B;
+  --bs-border-color: #334155;
+  --bs-border-color-translucent: rgba(255, 255, 255, 0.12);
+  --bs-primary: #0EA5A5;
+  --bs-primary-rgb: 14, 165, 165;
+  --bs-link-color: #2DD4BF;
+  --bs-link-hover-color: #5EEAD4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 0;
+}
+
+p {
+  margin: 0 0 1rem 0;
+}
+
+/* Hero - full-width banner on the home page */
+.hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 118, 110, 0.85) 0%,
+    rgba(15, 118, 110, 0.65) 40%,
+    rgba(15, 118, 110, 0.45) 100%
+  );
+  z-index: 2;
+}
+
+[data-theme="dark"] .hero-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(14, 165, 165, 0.7) 40%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+}
+
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.75;
+}
+
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  padding: 4rem 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.hero-title .text-gradient {
+  background: linear-gradient(135deg, #fff, #FBBF24);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.hero-search {
+  display: flex;
+  flex: 1;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.search-box {
+  flex: 1;
+}
+
+.search-input {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  box-shadow: var(--shadow-md);
+  outline: none;
+}
+
+.search-input:focus {
+  outline: 2px solid var(--primary);
+}
+
+.btn-primary {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.btn-primary.btn-lg {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+}
+
+/* City stats - the counter row under the hero */
+.city-stats {
+  background: var(--bg-alt);
+  padding: 3rem 0;
+}
+
+.city-stats .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.city-stats .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.city-stat-card {
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.city-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto 1rem;
+}
+
+.stat-number {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Services - category cards (stays, bikes, cars) */
+.services {
+  background: var(--bg);
+}
+
+.section-title {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 3rem;
+  font-size: 1.1rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  background: var(--card-bg);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  text-decoration: none;
+  color: inherit;
+}
+
+.service-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-image img {
+  transform: scale(1.05);
+}
+
+.service-info {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.service-info p {
+  color: var(--text-muted);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.arrow {
+  margin-top: auto;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+@media (min-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .services-grid .stays {
+    grid-column: span 2;
+  }
+}
+
+/* Top listings - listing cards on the home page */
+.top-listings {
+  background: var(--bg);
+}
+
+.listing-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--card-bg);
+}
+
+.listing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.listing-card .card-img-top {
+  height: 200px;
+  object-fit: cover;
+  background: var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-image img,
+  .listing-card {
+    transition: none !important;
+  }
+}
+
+/* How it works - the three booking steps */
+.how-it-works {
+  background: var(--bg);
+}
+
+.how-it-works .section-title {
+  margin-bottom: 1rem;
+}
+
+.how-it-works .section-subtitle {
+  margin-bottom: 3rem;
+}
+
+.step-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  background: var(--card-bg);
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background: var(--primary);
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+
+.step-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--text);
+}
+
+.step-card p {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Footer */
+footer {
+  background: var(--footer-bg);
+  color: var(--text-inverse);
+}
+
+footer .text-muted {
+  color: #CBD5E1 !important;
+}
+
+footer h5 {
+  color: #fff;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+footer h6 {
+  color: var(--text-inverse);
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+footer a {
+  color: var(--text-inverse);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+footer ul li {
+  margin-bottom: 0.5rem;
+}
+
+footer ul li a {
+  color: #94a3b8;
+}
+
+footer ul li a:hover {
+  color: #fff;
+}
+
+/* Visible outline for keyboard users */
+a:focus, button:focus, input:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Small-screen tweaks for the home sections */
+@media (max-width: 767px) {
+  .hero-content {
+    padding: 3rem 1rem;
+  }
+  .hero-title {
+    font-size: 2.25rem;
+  }
+  .services-grid {
+    gap: 1rem;
+  }
+  .services-grid .stays {
+    grid-column: 1;
+  }
+}
+
+/* Shared UI pieces (navbar, cards, buttons, forms, tables...) used on every page */
+
+/* Navigation bar and the theme toggle button */
+.navbar {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%) !important;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+  padding: 0.75rem 0;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.5px;
+}
+
+.nav-link {
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent) !important;
+}
+
+/* Cards - rounded panels used throughout the app */
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: var(--card-bg);
+  color: var(--text);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-header,
+.card-footer {
+  background: var(--card-bg);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.card-title {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Buttons - primary, outline and size tweaks */
+.btn {
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
+}
+
+.btn-outline-primary {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline-secondary {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-outline-secondary:hover {
+  background: var(--bg-alt);
+  border-color: var(--border);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+/* Form inputs, selects and their focus state */
+.form-control, .form-select {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 0.6rem 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--card-bg);
+  color: var(--text);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+  background-color: var(--card-bg);
+  color: var(--text);
+}
+
+.form-label {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Badges - small counts and labels */
+.badge {
+  font-weight: 600;
+  padding: 0.35em 0.75em;
+  border-radius: 50px;
+}
+
+/* Tables - dashboards and booking lists */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: var(--text);
+}
+
+.table thead th {
+  background: var(--bg-alt);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border);
+}
+
+.table td,
+.table th {
+  border-color: var(--border);
+}
+
+/* Alerts - flashed messages and form errors */
+.alert {
+  border-radius: var(--radius);
+  border: none;
+}
+
+/* Empty state - shown when a list or table has nothing in it yet */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.empty-state h3 {
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+/* Ease the colour change when light/dark is toggled */
+body, .card, .navbar, .btn, .form-control, .form-select, .badge, .alert, .table {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Listing cards, price/type badges and booking status pills */
+.listing-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.listing-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.text-truncated {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rating-badge {
+  min-height: 1.75rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.2px;
+  background: rgba(148, 163, 184, 0.15);
+  color: #475569;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.pill-approved,
+.pill-completed,
+.pill-active {
+  background: rgba(16, 185, 129, 0.15);
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.pill-requested,
+.pill-pending {
+  background: rgba(245, 158, 11, 0.18);
+  color: #B45309;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.pill-accepted,
+.pill-ongoing {
+  background: rgba(14, 165, 233, 0.15);
+  color: #0369A1;
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+.pill-paid {
+  background: rgba(139, 92, 246, 0.15);
+  color: #6D28D9;
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.pill-rejected,
+.pill-cancelled,
+.pill-inactive {
+  background: rgba(239, 68, 68, 0.14);
+  color: #B91C1C;
+  border-color: rgba(239, 68, 68, 0.28);
+}
+
+[data-theme="dark"] .status-pill {
+  color: #CBD5E1;
+}
+
+[data-theme="dark"] .pill-approved,
+[data-theme="dark"] .pill-completed,
+[data-theme="dark"] .pill-active {
+  color: #6EE7B7;
+}
+
+[data-theme="dark"] .pill-requested,
+[data-theme="dark"] .pill-pending {
+  color: #FCD34D;
+}
+
+[data-theme="dark"] .pill-accepted,
+[data-theme="dark"] .pill-ongoing {
+  color: #7DD3FC;
+}
+
+[data-theme="dark"] .pill-paid {
+  color: #C4B5FD;
+}
+
+[data-theme="dark"] .pill-rejected,
+[data-theme="dark"] .pill-cancelled,
+[data-theme="dark"] .pill-inactive {
+  color: #FCA5A5;
+}
+
+/* Map container used by the add/edit listing map picker (explore.php sets its own inline height) */
+#map {
+  height: 400px;
+  border-radius: var(--radius);
+  z-index: 1;
+}
+
+/* Small Bootstrap overrides so default badges/buttons match the theme */
+.badge.bg-secondary {
+  background-color: #64748B !important;
+  color: #fff;
+}
+
+/* Dashboard stat tiles - white text on the tile colour in both themes */
+.card.dash-stat {
+  color: #fff;
+  border: none;
+}
+
+.card.dash-stat .card-body {
+  color: #fff;
+}
+
+.dash-stat .dash-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 0.4rem;
+}
+
+.dash-stat .small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dash-stat h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  white-space: nowrap;
+}
+
+.card.dash-stat-primary {
+  background: linear-gradient(135deg, #0F766E, #0F3D3E);
+}
+
+.card.dash-stat-info {
+  background: linear-gradient(135deg, #0369A1, #075985);
+}
+
+.card.dash-stat-success {
+  background: linear-gradient(135deg, #047857, #065F46);
+}
+
+.card.dash-stat-warning {
+  background: linear-gradient(135deg, #B45309, #92400E);
+}

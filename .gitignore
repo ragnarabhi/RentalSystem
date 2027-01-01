@@ -1,0 +1,18 @@
+﻿# Local DB credentials — never commit
+config/db.php
+
+# Project docs not part of the app
+AGENTS.md
+docs/progress.md
+docs/test-cases.md
+
+# Local screenshots / test scripts
+Screenshots/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
